@@ -1,115 +1,224 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sreejith | 3D Full Stack House Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sreejith S — Fullstack 3D Portfolio</title>
+<meta name="description" content="Sreejith S, CodeQor founder and web &amp; app developer from Chennai. 2nd-year Computer Science student at Madha Arts and Science College.">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="bg-glow"></div>
 
-  <header class="navbar">
-    <div class="logo">SREE<span>JITH</span></div>
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#skills">Skills</a>
+<header class="termbar">
+  <div class="termbar-in">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <a class="path" href="#home">~/portfolio</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#about">About</a>
       <a href="#projects">Projects</a>
-      <a href="#backend">Backend</a>
+      <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
     </nav>
-  </header>
+    <a class="gh-btn" href="https://github.com/sreejithsureshkumar7-sketch" target="_blank" rel="noopener">&lt;/&gt; GitHub</a>
+  </div>
+</header>
 
-  <main id="home" class="hero">
-    <section class="hero-text">
-      <p class="badge">3D Animation Portfolio</p>
-      <h1>Hi, I'm <span>Sreejith Suresh Kumar</span></h1>
-      <h2>Full Stack Developer & UI/UX Designer</h2>
-      <p class="desc">
-        My portfolio is designed like a 3D house. The beautiful front view represents frontend, while the strong underground foundation represents backend, APIs and database.
-      </p>
-      <div class="buttons">
-        <a href="#projects" class="btn primary">View Projects</a>
-        <a href="#contact" class="btn secondary">Contact Me</a>
+<main id="home">
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">// WEB &amp; APP DEVELOPER — CODEQOR FOUNDER</p>
+      <h1>Sreejith S<br><span>3D Portfolio</span></h1>
+      <p class="lede">Building real apps for real people — from a college attendance
+      system used by students and staff, to live event media and 3D games.
+      Clean code, sharp design, shipped and working.</p>
+      <div class="cta-row">
+        <a class="btn btn-solid" href="#projects">View Projects <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#about">About Me</a>
       </div>
-    </section>
+      <dl class="stats">
+        <div><dt>09</dt><dd>Real projects<br>listed below</dd></div>
+        <div><dt>CS</dt><dd>2nd-year student,<br>Madha Arts &amp; Science</dd></div>
+        <div><dt>MAA</dt><dd>Based in<br>Chennai, India</dd></div>
+      </dl>
+    </div>
 
-    <section class="house-stage" aria-label="3D house portfolio model">
-      <div class="scene">
-        <div class="house" id="house3d">
-          <div class="roof">FRONTEND UI</div>
-          <div class="body">
-            <div class="window left">HTML<br>CSS</div>
-            <div class="door">ABOUT</div>
-            <div class="window right">JS<br>REACT</div>
-          </div>
-          <div class="base">
-            <span>BACKEND FOUNDATION</span>
-            <div class="base-items">
-              <b>Node</b><b>API</b><b>DB</b><b>Auth</b>
-            </div>
-          </div>
-        </div>
+    <div class="hero-visual" id="heroVisual" aria-hidden="true">
+      <div class="code-win">
+        <div class="code-head"><span>portfolio.js</span><span class="code-x">×</span></div>
+        <pre class="code"><code><span class="k">const</span> developer = {
+  name: <span class="s">'Sreejith S'</span>,
+  role: <span class="s">'CodeQor Founder'</span>,
+  based: <span class="s">'Chennai'</span>,
+  studying: <span class="s">'CS — Madha Arts
+            &amp; Science College'</span>,
+  stack: [<span class="s">'Web'</span>, <span class="s">'Apps'</span>, <span class="s">'3D Games'</span>],
+  passion: <span class="s">'Building the web.'</span>
+};</code></pre>
       </div>
-      <p class="hint">Move mouse / touch the house</p>
-    </section>
-  </main>
 
-  <section class="meaning">
-    <h2>Portfolio House Meaning</h2>
-    <div class="meaning-grid">
-      <article><h3>🏠 Front View</h3><p>Frontend design, animations, layout, colors and user experience.</p></article>
-      <article><h3>🚪 Door</h3><p>About Me section, entry point to know my developer journey.</p></article>
-      <article><h3>🪟 Rooms</h3><p>Skills and projects displayed like different rooms inside the house.</p></article>
-      <article><h3>🧱 Foundation</h3><p>Backend, database, APIs, authentication and server logic.</p></article>
+      <svg class="shape shape-sphere" viewBox="0 0 120 120" fill="none">
+        <circle cx="60" cy="60" r="52"/><ellipse cx="60" cy="60" rx="52" ry="20"/>
+        <ellipse cx="60" cy="60" rx="52" ry="38"/><ellipse cx="60" cy="60" rx="20" ry="52"/>
+        <ellipse cx="60" cy="60" rx="38" ry="52"/><line x1="8" y1="60" x2="112" y2="60"/>
+        <line x1="60" y1="8" x2="60" y2="112"/>
+      </svg>
+      <svg class="shape shape-gem" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,4 94,38 50,96 6,38"/><polygon points="6,38 94,38"/>
+        <polygon points="50,4 30,38 50,96"/><polygon points="50,4 70,38 50,96"/>
+      </svg>
+      <svg class="shape shape-cube" viewBox="0 0 100 100" fill="none">
+        <polygon points="50,6 90,28 90,72 50,94 10,72 10,28"/>
+        <polygon points="10,28 50,50 90,28"/><line x1="50" y1="50" x2="50" y2="94"/>
+      </svg>
+      <svg class="shape shape-diamond" viewBox="0 0 80 80" fill="none">
+        <polygon points="40,4 72,40 40,76 8,40"/><polygon points="8,40 72,40"/>
+        <polygon points="40,4 40,76"/>
+      </svg>
     </div>
   </section>
 
-  <section id="skills" class="section">
-    <h2>Skills Room</h2>
-    <div class="cards">
-      <div class="card">HTML</div><div class="card">CSS</div><div class="card">JavaScript</div>
-      <div class="card">React</div><div class="card">UI/UX</div><div class="card">Node.js</div>
-      <div class="card">Express</div><div class="card">MongoDB</div><div class="card">Firebase</div>
-    </div>
-  </section>
-
-  <section id="backend" class="section backend-box">
-    <h2>Backend Basement</h2>
-    <p>This basement shows how the backend supports the website like a strong house foundation.</p>
-    <div class="flow">
-      <span>User Form</span><b>→</b><span>Express API</span><b>→</b><span>MongoDB</span><b>→</b><span>Response</span>
-    </div>
-  </section>
-
+  <!-- ============ PROJECTS ============ -->
   <section id="projects" class="section">
-    <h2>Project Rooms</h2>
-    <div class="project-grid">
-      <div class="project"><h3>AI Object Detection</h3><p>TensorFlow based human/object detection web app.</p><a href="#">Add GitHub Link</a></div>
-      <div class="project"><h3>Smart Learning Hub</h3><p>HTML CSS JS learning app for students.</p><a href="#">Add GitHub Link</a></div>
-      <div class="project"><h3>College App</h3><p>Events, updates and student information platform.</p><a href="#">Add GitHub Link</a></div>
-      <div class="project"><h3>E-Commerce Website</h3><p>Product cards, cart UI and responsive frontend.</p><a href="#">Add GitHub Link</a></div>
+    <p class="eyebrow">// SELECTED WORK</p>
+    <h2 class="sec-title">Projects<span class="cursor">_</span></h2>
+
+    <div class="grid">
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">01</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><ellipse cx="100" cy="55" rx="82" ry="44"/><ellipse cx="100" cy="55" rx="82" ry="18"/><ellipse cx="100" cy="55" rx="34" ry="44"/><line x1="18" y1="55" x2="182" y2="55"/></svg></div>
+        <div class="card-body"><span class="card-idx">01</span>
+          <h3>Madha Attendance</h3>
+          <p>Attendance app for Madha Arts and Science College — students, staff, leave requests and live notifications.</p>
+          <p class="tags">Android · Web · Firebase</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">02</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><polygon points="100,12 168,48 100,84 32,48"/><polygon points="32,66 100,102 168,66"/><polygon points="32,30 100,66 168,30"/></svg></div>
+        <div class="card-body"><span class="card-idx">02</span>
+          <h3>CodeQor EventLive</h3>
+          <p>Live college event media — QR-pair a phone to an event and photos and videos upload to a live gallery in original quality.</p>
+          <p class="tags">Web App · Android · Cloud</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">03</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><circle cx="100" cy="55" r="42"/><circle cx="100" cy="55" r="26"/><circle cx="100" cy="55" r="10"/><line x1="20" y1="55" x2="180" y2="55"/><line x1="100" y1="6" x2="100" y2="104"/></svg></div>
+        <div class="card-body"><span class="card-idx">03</span>
+          <h3>Population City</h3>
+          <p>A city-builder game — roads, homes, power, water, services, taxes and missions, built in Godot.</p>
+          <p class="tags">Godot · 3D Game · Android</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">04</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><polygon points="100,8 150,55 100,102 50,55"/><polygon points="50,55 150,55"/><polygon points="100,8 100,102"/><polygon points="75,32 125,78"/></svg></div>
+        <div class="card-body"><span class="card-idx">04</span>
+          <h3>Zombie City Survival</h3>
+          <p>Zombie survival game with stages, waves, weapon upgrades, perks and a boss fight, built in Godot.</p>
+          <p class="tags">Godot · 3D Game · Android</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">05</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><polygon points="100,14 160,44 160,86 100,104 40,86 40,44"/><polygon points="40,44 100,66 160,44"/><line x1="100" y1="66" x2="100" y2="104"/></svg></div>
+        <div class="card-body"><span class="card-idx">05</span>
+          <h3>Turbo World Adventure</h3>
+          <p>Mission driving game across forest, city, factory, castle and space station zones, built in Godot.</p>
+          <p class="tags">Godot · 3D Game · Android</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">06</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><rect x="55" y="18" width="90" height="74"/><rect x="72" y="34" width="56" height="42"/><line x1="55" y1="18" x2="72" y2="34"/><line x1="145" y1="18" x2="128" y2="34"/><line x1="55" y1="92" x2="72" y2="76"/><line x1="145" y1="92" x2="128" y2="76"/></svg></div>
+        <div class="card-body"><span class="card-idx">06</span>
+          <h3>CodeQor</h3>
+          <p>My own developer studio and identity — the name behind my web, app and game projects.</p>
+          <p class="tags">Studio · Web · Apps</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">07</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><polygon points="100,10 170,92 30,92"/><polygon points="100,38 138,92 62,92"/><line x1="30" y1="92" x2="170" y2="92"/></svg></div>
+        <div class="card-body"><span class="card-idx">07</span>
+          <h3>LegalEase</h3>
+          <p>A web project built under CodeQor, part of my portfolio of shipped web apps.</p>
+          <p class="tags">Web App · CodeQor</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">08</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><ellipse cx="100" cy="55" rx="80" ry="30"/><ellipse cx="100" cy="55" rx="80" ry="46"/><ellipse cx="100" cy="55" rx="44" ry="46"/><line x1="100" y1="9" x2="100" y2="101"/></svg></div>
+        <div class="card-body"><span class="card-idx">08</span>
+          <h3>REVERSEMARKET</h3>
+          <p>A web project built under CodeQor, part of my portfolio of shipped web apps.</p>
+          <p class="tags">Web App · CodeQor</p></div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-art"><span class="card-no">09</span>
+          <svg viewBox="0 0 200 110" fill="none" aria-hidden="true"><polygon points="100,8 140,40 124,96 76,96 60,40"/><polygon points="60,40 140,40"/><polygon points="100,8 84,40 100,96"/><polygon points="100,8 116,40 100,96"/></svg></div>
+        <div class="card-body"><span class="card-idx">09</span>
+          <h3>EventMediaHub</h3>
+          <p>A web project built under CodeQor, part of my portfolio of shipped web apps.</p>
+          <p class="tags">Web App · CodeQor</p></div>
+      </article>
     </div>
   </section>
 
-  <section id="contact" class="section contact-section">
-    <h2>Contact Rooftop</h2>
-    <form id="contactForm" class="contact-form">
-      <input type="text" id="name" placeholder="Your Name" required />
-      <input type="email" id="email" placeholder="Your Email" required />
-      <textarea id="message" placeholder="Your Message" required></textarea>
-      <button type="submit">Send Message</button>
-      <p id="formStatus"></p>
-    </form>
-    <div class="socials">
-      <a href="mailto:sreejithsureshkumar7@gmail.com">Email</a>
-      <a href="https://github.com/Sreejithsureshkumar7-sketch" target="_blank">GitHub</a>
-      <a href="https://www.linkedin.com/in/sreejith-sureshkumar-920667405" target="_blank">LinkedIn</a>
+  <!-- ============ ABOUT + SKILLS ============ -->
+  <section id="about" class="section split">
+    <div>
+      <p class="eyebrow">// ABOUT</p>
+      <h2 class="sec-title">Who I am<span class="cursor">_</span></h2>
+      <p class="body-copy">I'm <strong>Sreejith S</strong>, founder of <strong>CodeQor</strong> and a
+      web &amp; app developer from <strong>Chennai</strong>. I'm a 2nd-year Computer Science
+      student at <strong>Madha Arts and Science College</strong>, and I build the tools
+      my own college actually needs — attendance, event media, and games on the side.</p>
+      <p class="body-copy mono-line">$ whoami<br>&gt; student · developer · founder</p>
+    </div>
+    <div id="skills">
+      <p class="eyebrow">// SKILLS</p>
+      <h2 class="sec-title">Stack<span class="cursor">_</span></h2>
+      <ul class="skill-list">
+        <li><span>frontend</span>HTML · CSS · JavaScript · React</li>
+        <li><span>backend</span>Node.js · Express · REST APIs</li>
+        <li><span>data</span>Firebase · MongoDB</li>
+        <li><span>apps</span>Android · Web Apps</li>
+        <li><span>games</span>Godot · 3D</li>
+        <li><span>design</span>UI/UX</li>
+      </ul>
     </div>
   </section>
 
-  <footer>© 2026 Sreejith Suresh Kumar | Full Stack House Portfolio</footer>
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="section">
+    <p class="eyebrow">// CONTACT</p>
+    <h2 class="sec-title">Say hello<span class="cursor">_</span></h2>
+    <div class="contact-grid">
+      <form id="contactForm" class="contact-form">
+        <label><span>name</span><input type="text" id="name" placeholder="Your name" required></label>
+        <label><span>email</span><input type="email" id="email" placeholder="you@example.com" required></label>
+        <label><span>message</span><textarea id="message" placeholder="Your message" required></textarea></label>
+        <button type="submit" class="btn btn-solid">Send Message <span aria-hidden="true">→</span></button>
+        <p id="formStatus" class="form-status" role="status"></p>
+      </form>
+      <div class="contact-side">
+        <p class="mono-line">$ open github<br>
+        &gt; <a href="https://github.com/sreejithsureshkumar7-sketch" target="_blank" rel="noopener">github.com/sreejithsureshkumar7-sketch</a></p>
+        <p class="body-copy">All of the projects above — and many more experiments —
+        live on my GitHub. Code first, talk after.</p>
+      </div>
+    </div>
+  </section>
+</main>
 
-  <script src="script.js"></script>
+<footer class="footer">
+  <span>~/portfolio — Sreejith S · CodeQor</span>
+  <span>Chennai · <span id="year">2026</span></span>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

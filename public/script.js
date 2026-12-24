@@ -1,47 +1,83 @@
-const house = document.getElementById('house3d');
-const stage = document.querySelector('.house-stage');
+// Fullstack 3D Portfolio — hero tilt, scroll reveal, contact form.
+// Contact form keeps the existing IDs and POST /api/contact backend contract.
 
-stage.addEventListener('mousemove', (e) => {
-  const rect = stage.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  const rotateY = (x / rect.width - 0.5) * 35;
-  const rotateX = (0.5 - y / rect.height) * 18;
-  house.style.animation = 'none';
-  house.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-});
+(function () {
+  'use strict';
 
-stage.addEventListener('mouseleave', () => {
-  house.style.animation = 'float 4s ease-in-out infinite';
-  house.style.transform = '';
-});
-
-const form = document.getElementById('contactForm');
-const statusText = document.getElementById('formStatus');
-
-form.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  statusText.textContent = 'Sending...';
-  const data = {
-    name: document.getElementById('name').value.trim(),
-    email: document.getElementById('email').value.trim(),
-    message: document.getElementById('message').value.trim()
-  };
-
-  try {
-    const res = await fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
+  /* Hero: code window + wireframe shapes lean toward the pointer. */
+  var visual = document.getElementById('heroVisual');
+  if (visual && window.matchMedia('(pointer: fine)').matches) {
+    var win = visual.querySelector('.code-win');
+    var shapes = visual.querySelectorAll('.shape');
+    visual.addEventListener('mousemove', function (e) {
+      var r = visual.getBoundingClientRect();
+      var dx = (e.clientX - r.left) / r.width - 0.5;
+      var dy = (e.clientY - r.top) / r.height - 0.5;
+      if (win) {
+        win.style.transform =
+          'rotateY(' + (dx * 10).toFixed(2) + 'deg) rotateX(' + (-dy * 8).toFixed(2) + 'deg)';
+      }
+      shapes.forEach(function (s, i) {
+        var depth = 10 + i * 7;
+        s.style.transform =
+          'translate(' + (dx * depth).toFixed(1) + 'px,' + (dy * depth).toFixed(1) + 'px)';
+      });
     });
-    const result = await res.json();
-    if (result.success) {
-      statusText.textContent = 'Message sent successfully!';
-      form.reset();
-    } else {
-      statusText.textContent = result.error || 'Something went wrong';
-    }
-  } catch (error) {
-    statusText.textContent = 'Backend not running. Deploy backend or run npm start.';
+    visual.addEventListener('mouseleave', function () {
+      if (win) win.style.transform = '';
+      shapes.forEach(function (s) { s.style.transform = ''; });
+    });
   }
-});
+
+  /* Project cards fade up as they enter the viewport. */
+  var cards = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    cards.forEach(function (c) { io.observe(c); });
+  } else {
+    cards.forEach(function (c) { c.classList.add('in'); });
+  }
+
+  /* Footer year. */
+  var year = document.getElementById('year');
+  if (year) year.textContent = String(new Date().getFullYear());
+
+  /* Contact form -> existing backend endpoint. */
+  var form = document.getElementById('contactForm');
+  var statusText = document.getElementById('formStatus');
+  if (form && statusText) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      statusText.textContent = '> sending...';
+      var data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        message: document.getElementById('message').value.trim()
+      };
+      fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (result) {
+          if (result.success) {
+            statusText.textContent = '> message sent. thank you.';
+            form.reset();
+          } else {
+            statusText.textContent = '> ' + (result.error || 'something went wrong');
+          }
+        })
+        .catch(function () {
+          statusText.textContent = '> backend not running — reach me on GitHub instead.';
+        });
+    });
+  }
+})();
